@@ -23,7 +23,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@electric-sql/pglite": "^0.5.4",
+    "@electric-sql/pglite": "^0.6.0",
     "@hookform/resolvers": "^7.0.3",
     "better-auth": "~1.7.6",
     "jose": "6.2.18",
