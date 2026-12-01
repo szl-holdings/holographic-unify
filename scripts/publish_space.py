@@ -25,6 +25,15 @@ SPACE = ROOT / "space"
 SOURCE_REPOSITORY = "szl-holdings/holographic-unify"
 SPACE_ID = "SZLHOLDINGS/holographic-unify"
 ORIGIN = "https://szlholdings-holographic-unify.hf.space"
+CARD_OVERLAY_FILES = frozenset({
+    "assets/holo_stats_3d.svg",
+    "holo/banner.svg",
+    "holo/chain.svg",
+    "holo/holo-manifest-v1-1.json",
+    "holo/holo-manifest-v1-1.json.sig",
+    "holo/metrics.svg",
+    "holo/receipt-chain-3d-v1-1.svg",
+})
 PAYLOAD_FILES = frozenset({
     "Dockerfile", "README.md", "index.html", "server.py",
     "szl-space-hologram.css", "szl-space-hologram.js", "unify.css", "unify.js",
@@ -32,7 +41,7 @@ PAYLOAD_FILES = frozenset({
     "szl-source.json", "szl-projection.json",
     "assets/szl-card/mesh-receipts.svg",
     "assets/szl-card/org-context.svg",
-})
+}) | CARD_OVERLAY_FILES
 SHA40 = re.compile(r"[0-9a-f]{40}")
 MAX_BYTES = 8 * 1024 * 1024
 
@@ -140,6 +149,36 @@ def runtime_get(path: str) -> bytes:
     return body
 
 
+def guard_card_readback(existing: set[str], parent: str, files: dict[str, bytes],
+                        download: Callable[[str, str], bytes]) -> None:
+    """Preserve out-of-band card edits between review and a source-owned publish."""
+    if not existing.intersection(CARD_OVERLAY_FILES) and "deployment.json" not in existing:
+        return
+    protected = CARD_OVERLAY_FILES | {"README.md"}
+    require(protected <= existing, "PARTIAL_PROVIDER_CARD")
+    current = {name: download(name, parent) for name in sorted(protected)}
+    changed = {name for name in protected if current[name] != files[name]}
+    if not changed:
+        return
+    # A source edit can replace bytes last attested by the preceding publisher.
+    # An unbound provider edit needs adoption from its new immutable revision.
+    require("deployment.json" in existing, "UNBOUND_PROVIDER_CARD_EDIT")
+    raw = download("deployment.json", parent)
+    require(len(raw) <= 65536, "UNBOUND_PROVIDER_CARD_EDIT")
+    try:
+        deployment = json.loads(raw)
+        rows = deployment["files"]
+        bound = {row["path"]: row["sha256"] for row in rows}
+        valid = (deployment["schema"] == "szl.holographic-deployment/v1"
+                 and deployment["source"]["repository"] == SOURCE_REPOSITORY
+                 and deployment["target"] == {"repo_id": SPACE_ID, "repo_type": "space"}
+                 and len(rows) == len(bound) and protected <= bound.keys())
+    except (KeyError, TypeError, ValueError):
+        valid = False
+    require(valid and all(hashlib.sha256(current[n]).hexdigest() == bound[n] for n in changed),
+            "UNBOUND_PROVIDER_CARD_EDIT")
+
+
 def publication(api: Any, download: Callable[[str, str], bytes], add: Callable[..., Any],
                 files: dict[str, bytes], source: str, receipt: dict[str, Any],
                 persist: Callable[[], None], fresh: Callable[[], str],
@@ -152,6 +191,7 @@ def publication(api: Any, download: Callable[[str, str], bytes], add: Callable[.
     parent = exact_sha(info.sha)
     existing = set(api.list_repo_files(SPACE_ID, repo_type="space", revision=parent))
     require(existing <= set(files) | {".gitattributes"}, "UNOWNED_PROVIDER_FILES")
+    guard_card_readback(existing, parent, files, download)
     if ".gitattributes" in existing:
         attributes = download(".gitattributes", parent)
         require(isinstance(attributes, bytes) and len(attributes) <= 65536, "ATTRIBUTES_LIMIT")

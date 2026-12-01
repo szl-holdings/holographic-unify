@@ -24,6 +24,15 @@ szl:
 <p><a href="https://huggingface.co/spaces/SZLHOLDINGS/szl-command-lab"><img src="./szl-icon-32.svg" alt="SZL Holdings" width="40" height="40" /></a></p>
 
 # SZL Holographic Unify
+<!-- HOLO3D:v1 -->
+## SZL Holo-Stats 3D
+
+![SZL Holo-Stats 3D](assets/holo_stats_3d.svg)
+
+*Live hub metrics, isometric holo render, geometrically non-overlapping, 2026-11-26T23:31Z. Receipts: SZLHOLDINGS/wave-logs mesh/2026-11-26/ouroboros/holo3d-cards/*
+
+<p align="center"><img src="https://huggingface.co/spaces/SZLHOLDINGS/holographic-unify/resolve/main/holo/banner.svg" alt="SZL Holo Banner"></p>
+
 
 An estate command interface connecting the SZL Forge and Serve surfaces. This Space runs a small CPU web runtime and exposes source and honesty information.
 
