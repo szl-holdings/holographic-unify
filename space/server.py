@@ -25,6 +25,14 @@ PAYLOAD_FILES = {
     "szl-source.json", "szl-projection.json",
     "assets/szl-card/mesh-receipts.svg",
     "assets/szl-card/org-context.svg",
+    "assets/tree-snapshot.svg",
+    "assets/holo_stats_3d.svg",
+    "holo/banner.svg",
+    "holo/chain.svg",
+    "holo/holo-manifest-v1-1.json",
+    "holo/holo-manifest-v1-1.json.sig",
+    "holo/metrics.svg",
+    "holo/receipt-chain-3d-v1-1.svg",
 }
 STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),

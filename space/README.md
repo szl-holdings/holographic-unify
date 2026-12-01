@@ -24,6 +24,13 @@ szl:
 <p><a href="https://huggingface.co/spaces/SZLHOLDINGS/szl-command-lab"><img src="./szl-icon-32.svg" alt="SZL Holdings" width="40" height="40" /></a></p>
 
 # SZL Holographic Unify
+## Space contents on November 26, 2026
+
+![18 files and 2 directories in the recorded Space tree](./assets/tree-snapshot.svg)
+
+The card generator counted 20 tree entries at revision `b008bb44`. The [recorded Hub tree](https://huggingface.co/api/spaces/SZLHOLDINGS/holographic-unify/tree/b008bb446aa213568a559c04ed23af9491164fd2?recursive=true) contains 18 files and two directories. One file is Python and five are images (four SVGs and one PNG).
+
+[Historical artwork](https://huggingface.co/spaces/SZLHOLDINGS/holographic-unify/blob/149608c2fc95816162d5ad32a2196762830f5464/assets/holo_stats_3d.svg) labels the entry count `FILES`. Its measurements date to November 26. The [historical banner](https://huggingface.co/spaces/SZLHOLDINGS/holographic-unify/blob/149608c2fc95816162d5ad32a2196762830f5464/holo/banner.svg) contains continuous motion.
 
 An estate command interface connecting the SZL Forge and Serve surfaces. This Space runs a small CPU web runtime and exposes source and honesty information.
 

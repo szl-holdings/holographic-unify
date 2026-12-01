@@ -1,0 +1,31 @@
+{
+ "artifacts": [
+  ".gitattributes",
+  "Dockerfile",
+  "README.md",
+  "apple-touch-icon.png",
+  "assets",
+  "assets/szl-card",
+  "assets/szl-card/mesh-receipts.svg",
+  "assets/szl-card/org-context.svg",
+  "deployment.json",
+  "favicon.svg",
+  "index.html",
+  "server.py",
+  "szl-icon-32.svg",
+  "szl-projection.json",
+  "szl-source.json",
+  "szl-space-hologram.css",
+  "szl-space-hologram.js",
+  "szl-tokens.css",
+  "unify.css",
+  "unify.js"
+ ],
+ "generated_utc": "2026-11-26T23:31:29Z",
+ "head": "b008bb446aa213568a559c04ed23af9491164fd2",
+ "kind": "space",
+ "renderer": "device stdlib fibonacci-axon v11",
+ "repo": "SZLHOLDINGS/holographic-unify",
+ "schema": "szl-holo-card/v1.1-ds-sp",
+ "sig_namespace": "file"
+}

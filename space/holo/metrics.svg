@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="100%" role="img" aria-label="measured telemetry 3D bars">
+<defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050816"/><stop offset="1" stop-color="#0b1030"/></linearGradient>
+<filter id="gl2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1000" height="430" fill="url(#bg2)"/>
+<text x="500" y="40" font-family="Arial" font-size="24" font-weight="700" fill="#e2f2ff" text-anchor="middle" filter="url(#gl2)">Measured Telemetry / 3D</text>
+<text x="500" y="62" font-family="monospace" font-size="12" fill="#7dd3fc" text-anchor="middle">live from HF API at card-build time, no extrapolation</text>
+<line x1="90" y1="330" x2="910" y2="330" stroke="#22d3ee" stroke-opacity="0.5"/>
+<line x1="120" y1="330" x2="80" y2="360" stroke="#22d3ee" stroke-opacity="0.35"/>
+<line x1="910" y1="330" x2="870" y2="360" stroke="#22d3ee" stroke-opacity="0.35"/>
+<line x1="80" y1="360" x2="870" y2="360" stroke="#22d3ee" stroke-opacity="0.2"/>
+<g>
+<path d="M 169 303 l 14 -10 l 110 0 l -14 10 z" fill="#00e5ff" opacity="0.9"/><path d="M 279 293 l 110 0 l 0 47 l -110 0 z" fill="#00e5ff" opacity="0.55"/><path d="M 169 303 l 0 47 l 110 0 l 0 -47 z" fill="#00e5ff" opacity="0.9"><animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite"/></path><path d="M 317 62 l 14 -10 l 110 0 l -14 10 z" fill="#7c4dff" opacity="0.9"/><path d="M 427 52 l 110 0 l 0 288 l -110 0 z" fill="#7c4dff" opacity="0.55"/><path d="M 317 62 l 0 288 l 110 0 l 0 -288 z" fill="#7c4dff" opacity="0.9"><animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite"/></path><path d="M 465 300 l 14 -10 l 110 0 l -14 10 z" fill="#ff4dd8" opacity="0.9"/><path d="M 575 290 l 110 0 l 0 50 l -110 0 z" fill="#ff4dd8" opacity="0.55"/><path d="M 465 300 l 0 50 l 110 0 l 0 -50 z" fill="#ff4dd8" opacity="0.9"><animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite"/></path><path d="M 613 250 l 14 -10 l 110 0 l -14 10 z" fill="#00ff9d" opacity="0.9"/><path d="M 723 240 l 110 0 l 0 100 l -110 0 z" fill="#00ff9d" opacity="0.55"/><path d="M 613 250 l 0 100 l 110 0 l 0 -100 z" fill="#00ff9d" opacity="0.9"><animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite"/></path><path d="M 761 287 l 14 -10 l 110 0 l -14 10 z" fill="#ffb84d" opacity="0.9"/><path d="M 871 277 l 110 0 l 0 63 l -110 0 z" fill="#ffb84d" opacity="0.55"/><path d="M 761 287 l 0 63 l 110 0 l 0 -63 z" fill="#ffb84d" opacity="0.9"><animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite"/></path>
+</g>
+<text x="224" y="342" font-family="monospace" font-size="15" fill="#e2f2ff" text-anchor="middle">0</text>
+<text x="224" y="352" font-family="Arial" font-size="14" fill="#7dd3fc" text-anchor="middle">g0</text>
+<text x="372" y="342" font-family="monospace" font-size="15" fill="#e2f2ff" text-anchor="middle">20</text>
+<text x="372" y="352" font-family="Arial" font-size="14" fill="#7dd3fc" text-anchor="middle">g1</text>
+<text x="520" y="342" font-family="monospace" font-size="15" fill="#e2f2ff" text-anchor="middle">1</text>
+<text x="520" y="352" font-family="Arial" font-size="14" fill="#7dd3fc" text-anchor="middle">g2</text>
+<text x="668" y="342" font-family="monospace" font-size="15" fill="#e2f2ff" text-anchor="middle">5</text>
+<text x="668" y="352" font-family="Arial" font-size="14" fill="#7dd3fc" text-anchor="middle">g3</text>
+<text x="816" y="342" font-family="monospace" font-size="15" fill="#e2f2ff" text-anchor="middle">2</text>
+<text x="816" y="352" font-family="Arial" font-size="14" fill="#7dd3fc" text-anchor="middle">g4</text>
+<text x="500" y="410" font-family="monospace" font-size="11" fill="#7dd3fc" text-anchor="middle" opacity="0.8">SZL-HOLO v1 — generated 2026-11-26T23:31Z</text>
+</svg>
