@@ -18,7 +18,7 @@ Do not paste secrets, tokens, or private keys into issues, pull requests, or cha
 We target:
 
 - acknowledgement within 72 hours;
-- an initial assessment within 7 days;
+- an initial assessment within 7 days of report receipt;
 - coordinated disclosure of the resolution within 90 days of the report.
 
 Please allow a reasonable opportunity to investigate and patch before public disclosure.
