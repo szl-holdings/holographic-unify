@@ -41,6 +41,29 @@ class CardAdoptionTests(unittest.TestCase):
         del self.provider["deployment.json"]
         self.guard()
 
+    def test_reviewed_readme_correction_only_at_exact_provider_revision(self):
+        archived = ROOT / "tests" / "fixtures" / "holo-card-149608c" / "README.md"
+        self.provider["README.md"] = archived.read_bytes()
+        del self.provider["deployment.json"]
+        self.names.remove("deployment.json")
+        self.guard()
+        with self.assertRaisesRegex(self.error, "UNBOUND_PROVIDER_CARD_EDIT"):
+            publisher["guard_card_readback"](self.names, "b" * 40, self.files,
+                                             lambda name, rev: self.provider[name])
+        self.provider["holo/banner.svg"] += b"new provider artwork"
+        with self.assertRaisesRegex(self.error, "UNBOUND_PROVIDER_CARD_EDIT"):
+            self.guard()
+
+    def test_source_card_counts_regular_files_and_directories(self):
+        manifest = json.loads(self.files["holo/holo-manifest-v1-1.json"])
+        entries = manifest["artifacts"]
+        directories = {p for p in entries if any(q.startswith(p + "/") for q in entries)}
+        files = set(entries) - directories
+        self.assertEqual((len(files), len(directories)), (18, 2))
+        self.assertEqual(sum(p.endswith((".png", ".svg")) for p in files), 5)
+        self.assertIn(b"18 files and two directories", self.files["README.md"])
+        self.assertIn(b"18 files", self.files["assets/tree-snapshot.svg"])
+
     def test_later_edit_to_readme_or_svg_fails_before_write(self):
         for name in ("README.md", "holo/banner.svg"):
             with self.subTest(name=name):

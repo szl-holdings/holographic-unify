@@ -25,6 +25,8 @@ SPACE = ROOT / "space"
 SOURCE_REPOSITORY = "szl-holdings/holographic-unify"
 SPACE_ID = "SZLHOLDINGS/holographic-unify"
 ORIGIN = "https://szlholdings-holographic-unify.hf.space"
+REVIEWED_CARD_REVISION = "149608c2fc95816162d5ad32a2196762830f5464"
+REVIEWED_CARD_README_SHA256 = "1e64067c6e9d7d1d3f308fd8e201c1db30b11d6a9c3addfd971e1c1135046a1b"
 CARD_OVERLAY_FILES = frozenset({
     "assets/holo_stats_3d.svg",
     "holo/banner.svg",
@@ -41,6 +43,7 @@ PAYLOAD_FILES = frozenset({
     "szl-source.json", "szl-projection.json",
     "assets/szl-card/mesh-receipts.svg",
     "assets/szl-card/org-context.svg",
+    "assets/tree-snapshot.svg",
 }) | CARD_OVERLAY_FILES
 SHA40 = re.compile(r"[0-9a-f]{40}")
 MAX_BYTES = 8 * 1024 * 1024
@@ -159,6 +162,10 @@ def guard_card_readback(existing: set[str], parent: str, files: dict[str, bytes]
     current = {name: download(name, parent) for name in sorted(protected)}
     changed = {name for name in protected if current[name] != files[name]}
     if not changed:
+        return
+    # The initial adoption corrects the public card while retaining its historical artwork.
+    if (parent == REVIEWED_CARD_REVISION and changed == {"README.md"}
+            and hashlib.sha256(current["README.md"]).hexdigest() == REVIEWED_CARD_README_SHA256):
         return
     # A source edit can replace bytes last attested by the preceding publisher.
     # An unbound provider edit needs adoption from its new immutable revision.

@@ -25,6 +25,7 @@ PAYLOAD_FILES = {
     "szl-source.json", "szl-projection.json",
     "assets/szl-card/mesh-receipts.svg",
     "assets/szl-card/org-context.svg",
+    "assets/tree-snapshot.svg",
     "assets/holo_stats_3d.svg",
     "holo/banner.svg",
     "holo/chain.svg",

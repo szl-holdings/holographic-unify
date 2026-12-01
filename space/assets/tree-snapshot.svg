@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 148" role="img" aria-labelledby="title desc">
+  <title id="title">Space repository contents</title>
+  <desc id="desc">The recorded revision contains 20 tree entries. Eighteen are files and two are directories.</desc>
+  <rect width="640" height="148" rx="12" fill="#112139"/>
+  <g font-family="system-ui, sans-serif" fill="#f4f8ff">
+    <text x="24" y="36" font-size="21" font-weight="600">Space repository contents</text>
+    <text x="24" y="64" font-size="15">November 26, 2026 | Revision b008bb44</text>
+    <rect x="24" y="82" width="531" height="18" fill="#6fdccf"/>
+    <rect x="555" y="82" width="59" height="18" fill="#ebba69"/>
+    <text x="24" y="128" font-size="17">18 files</text>
+    <text x="614" y="128" font-size="17" text-anchor="end">2 directories</text>
+  </g>
+</svg>
