@@ -26,7 +26,7 @@
     "@electric-sql/pglite": "^0.6.0",
     "@hookform/resolvers": "^7.0.3",
     "better-auth": "~1.7.6",
-    "jose": "6.2.18",
+    "jose": "6.2.19",
     "kysely": "^0.29.6",
     "pg": "^8.16.3",
     "@radix-ui/react-accordion": "^1.2.12",
