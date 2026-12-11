@@ -39,6 +39,7 @@ CARD_OVERLAY_FILES = frozenset({
 PAYLOAD_FILES = frozenset({
     "Dockerfile", "README.md", "index.html", "server.py",
     "szl-space-hologram.css", "szl-space-hologram.js", "unify.css", "unify.js",
+    "szl-holo-v2.css", "szl-holo-v2.js",
     "szl-tokens.css", "szl-icon-32.svg", "favicon.svg", "apple-touch-icon.png",
     "szl-source.json", "szl-projection.json",
     "assets/szl-card/mesh-receipts.svg",
