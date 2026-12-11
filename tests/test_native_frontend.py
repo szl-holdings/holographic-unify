@@ -50,8 +50,8 @@ class NativeFrontendTests(unittest.TestCase):
             ("stylesheet", "./unify.css"),
             ("script", "./unify.js"),
             ("stylesheet", "./szl-holo-v2.css"),
-            ("script", "./szl-holo-v2.js"),
             ("img", "./szl-icon-32.svg"),
+            ("script", "./szl-holo-v2.js"),
         ])
         self.assertEqual(len(document.scripts), 2)
         for script in document.scripts:
