@@ -14,6 +14,8 @@ EXPECTED = {
     "szl-icon-32.svg": "6e2b7d72a3af3d9602b79de41df0194ede6496a9661f057108ec224c0efc92e6",
     "favicon.svg": "6e2dc7c9794dc452fbccb44ffadbd168c2584361904e8bcaeba542427d9e1a3a",
     "apple-touch-icon.png": "ddeb873e960f14c41078d82cad4f7bb5a40dca555867ac3c3fb869ce46bbef6c",
+    "szl-holo-v2.css": "742352cb9e4cd3c4cb2eb4c5d29d27fd2794dcff9e99d53f05e9533e90934d2b",
+    "szl-holo-v2.js": "23f58be56300d7024f53c80ac8133df9ec05d258e3ca9e4ff6bba5ac6e13232f",
 }
 
 
@@ -49,10 +51,13 @@ class NativeFrontendTests(unittest.TestCase):
             ("stylesheet", "./szl-tokens.css"),
             ("stylesheet", "./unify.css"),
             ("script", "./unify.js"),
+            ("stylesheet", "./szl-holo-v2.css"),
             ("img", "./szl-icon-32.svg"),
+            ("script", "./szl-holo-v2.js"),
         ])
-        self.assertEqual(len(document.scripts), 1)
+        self.assertEqual(len(document.scripts), 2)
         self.assertIn("defer", document.scripts[0])
+        self.assertIn("defer", document.scripts[1])
         self.assertEqual(document.styles, 0)
         for _, resource in document.resources:
             with self.subTest(resource=resource):
