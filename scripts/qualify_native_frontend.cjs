@@ -166,7 +166,7 @@ async function inspect(page, forced = false) {
       traffic(label, current, 1);
       await current.context.close();
     }
-    for (const pathname of ['/szl-tokens.css', '/szl-source.json', '/szl-projection.json', '/szl-icon-32.svg', '/favicon.svg', '/apple-touch-icon.png', '/unify.css', '/unify.js']) {
+    for (const pathname of ['/szl-tokens.css', '/szl-source.json', '/szl-projection.json', '/szl-icon-32.svg', '/favicon.svg', '/apple-touch-icon.png', '/unify.css', '/unify.js', '/szl-holo-v2.css', '/szl-holo-v2.js']) {
       const response = await fetch(origin + pathname, { redirect: 'error', signal: AbortSignal.timeout(5000) });
       const served = Buffer.from(await response.arrayBuffer());
       check('served bytes ' + pathname, response.ok && hash(served) === hash(fs.readFileSync(path.join(root, 'space', pathname.slice(1)))));
