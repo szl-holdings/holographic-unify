@@ -1000,3 +1000,34 @@ html[data-szl-holo="v2"] .szl-contextual-scroll {
 @media (prefers-reduced-motion: reduce) {
   .szl-holo-skip { animation: none !important; transition: none !important; }
 }
+
+
+/* The native page owns its light appearance. Keep Holo tokens aligned with it. */
+html[data-szl-holo="v2"][data-surface="light"] {
+  --szl-holo-bg: var(--bg);
+  --szl-holo-bg-deep: var(--bg-deep);
+  --szl-holo-surface: var(--surface);
+  --szl-holo-surface-2: var(--surface-alt);
+  --szl-holo-ink: var(--text);
+  --szl-holo-bone: var(--text);
+  --szl-holo-muted: var(--text-sub);
+  --szl-holo-faint: var(--text-ghost);
+  --szl-holo-accent: var(--link);
+  --szl-holo-accent-2: var(--focus);
+  --szl-holo-line: var(--border);
+  --szl-holo-line-soft: var(--border-subtle);
+  --szl-holo-glow: var(--hero-atmosphere);
+  --szl-holo-glow-2: var(--hero-atmosphere);
+}
+html[data-szl-holo="v2"][data-surface="light"] body {
+  color: var(--text);
+  background: var(--bg);
+}
+html[data-szl-holo="v2"][data-surface="light"] :where(h1, h2, h3) {
+  color: var(--text);
+}
+html[data-szl-holo="v2"][data-surface="light"] :where(.szl-holo-title, [data-szl-holo-title]) {
+  color: var(--text);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
