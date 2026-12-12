@@ -239,7 +239,7 @@
   }
 
   function addSkipLink() {
-    if (document.querySelector(".szl-holo-skip, [data-szl-holo-skip]")) return;
+    if (document.querySelector(".szl-holo-skip, [data-szl-holo-skip], .skip-link")) return;
     if (document.documentElement.dataset.szlShellOwner === "homepage" &&
         document.querySelector('.skip-link[href="#main"]')) return;
     const main = document.querySelector("main, [role='main'], .content");
