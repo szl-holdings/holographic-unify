@@ -208,8 +208,11 @@
   }
 
   function applyTheme(theme) {
-    const [background, surface, foreground, muted, accent, accent2] = theme.palette;
     const root = document.documentElement;
+    const palette = root.dataset.surface === "light"
+      ? ["#f7f9fb", "#ffffff", "#101820", "#425466", "#005f6b", "#255ea8"]
+      : theme.palette;
+    const [background, surface, foreground, muted, accent, accent2] = palette;
     root.dataset.szlHolo = "v2";
     root.dataset.szlHoloSurface = theme.id;
     root.dataset.szlHoloMotif = theme.motif;
