@@ -315,7 +315,9 @@
     addPrimaryLinks(nav, "szl-holo-link");
     controls.append(menu, nav);
     rail.append(identity, controls);
-    document.body.prepend(rail);
+    const skip = document.querySelector(".skip-link, .szl-holo-skip");
+    if (skip) skip.insertAdjacentElement("afterend", rail);
+    else document.body.prepend(rail);
 
     const close = ({ focus = false } = {}) => {
       nav.dataset.open = "false";
