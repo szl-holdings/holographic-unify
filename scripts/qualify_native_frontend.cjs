@@ -138,7 +138,8 @@ async function inspect(page, forced = false) {
     }
     const keyboard = await open({ viewport: { width: 320, height: 900 } });
     await keyboard.page.keyboard.press('Tab');
-    check('keyboard: skip link is first and visible', await keyboard.page.locator('.skip-link').evaluate(el => document.activeElement === el && el.getBoundingClientRect().top >= 0));
+    const skip = keyboard.page.locator('.skip-link, .szl-holo-skip').first();
+    check('keyboard: skip link is first and visible', await skip.evaluate(el => document.activeElement === el && el.getBoundingClientRect().top >= 0));
     await keyboard.page.keyboard.press('Enter');
     check('keyboard: skip link focuses main', await keyboard.page.locator('main').evaluate(el => document.activeElement === el));
     await keyboard.page.getByRole('region', { name: 'Source declarations and retained observations' }).focus();
