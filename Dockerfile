@@ -13,6 +13,7 @@ ENV HOST=0.0.0.0 PORT=7860 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 # and /readyz remain unavailable until an actual publication document is supplied.
 COPY space/Dockerfile space/README.md space/index.html space/server.py \
      space/szl-space-hologram.css space/szl-space-hologram.js \
+     space/szl-holo-v2.css space/szl-holo-v2.js \
      space/unify.css space/unify.js space/szl-tokens.css \
      space/szl-icon-32.svg space/favicon.svg space/apple-touch-icon.png \
      space/szl-source.json space/szl-projection.json ./
