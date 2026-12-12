@@ -420,6 +420,11 @@
     if (!document.body || document.documentElement.hasAttribute("data-szl-holo-disabled")) return;
     const theme = resolveTheme();
     applyTheme(theme);
+    const surfaceObserver = new MutationObserver(() => applyTheme(theme));
+    surfaceObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-surface"],
+    });
     addAmbient();
     addProgress();
     addSkipLink();
