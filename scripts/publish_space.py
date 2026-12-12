@@ -37,7 +37,7 @@ CARD_OVERLAY_FILES = frozenset({
     "holo/receipt-chain-3d-v1-1.svg",
 })
 PAYLOAD_FILES = frozenset({
-    "Dockerfile", "README.md", "index.html", "server.py",
+    "Dockerfile", "LICENSE", "README.md", "index.html", "server.py",
     "szl-space-hologram.css", "szl-space-hologram.js", "unify.css", "unify.js",
     "szl-holo-v2.css", "szl-holo-v2.js",
     "szl-tokens.css", "szl-icon-32.svg", "favicon.svg", "apple-touch-icon.png",

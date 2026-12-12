@@ -19,7 +19,7 @@ if not 1 <= PORT <= 65535:
 SOURCE = "szl-holdings/holographic-unify"
 TARGET = "SZLHOLDINGS/holographic-unify"
 PAYLOAD_FILES = {
-    "Dockerfile", "README.md", "index.html", "server.py",
+    "Dockerfile", "LICENSE", "README.md", "index.html", "server.py",
     "szl-space-hologram.css", "szl-space-hologram.js", "unify.css", "unify.js",
     "szl-holo-v2.css", "szl-holo-v2.js",
     "szl-tokens.css", "szl-icon-32.svg", "favicon.svg", "apple-touch-icon.png",
