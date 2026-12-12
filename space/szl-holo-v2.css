@@ -15,7 +15,7 @@
   --szl-holo-ink: #f3f7f5;
   --szl-holo-bone: #e8e2d6;
   --szl-holo-muted: #9cabb1;
-  --szl-holo-faint: #65747a;
+  --szl-holo-faint: #9aabb2;
   --szl-holo-accent: #55e7df;
   --szl-holo-accent-2: #7ca9ff;
   --szl-holo-signal: #d7b96b;
@@ -365,6 +365,15 @@ html[data-szl-holo="v2"] :where([data-state="UNAVAILABLE"], .state-unavailable, 
   transition: transform .16s ease;
 }
 .szl-holo-skip:focus { transform: translateY(0); }
+html[data-szl-holo="v2"] .skip-link:focus {
+  position: fixed !important;
+  top: 8px !important;
+  left: 8px !important;
+  z-index: calc(var(--szl-holo-z-rail) + 3) !important;
+  transform: none !important;
+  color: var(--szl-holo-bg) !important;
+  background: var(--szl-holo-accent) !important;
+}
 
 html[data-szl-holo="v2"] :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--szl-holo-accent) !important;
@@ -953,6 +962,11 @@ html[data-szl-holo="v2"] .szl-holo-scroll-button {
     color: #000;
     background: #fff;
     box-shadow: none;
+  }
+  html[data-szl-holo="v2"] :where(h1, h2, h3, p, li, th, td, a, strong, span) {
+    color: #000 !important;
+    background: none !important;
+    -webkit-text-fill-color: #000 !important;
   }
 }
 
