@@ -21,6 +21,7 @@ TARGET = "SZLHOLDINGS/holographic-unify"
 PAYLOAD_FILES = {
     "Dockerfile", "README.md", "index.html", "server.py",
     "szl-space-hologram.css", "szl-space-hologram.js", "unify.css", "unify.js",
+    "szl-holo-v2.css", "szl-holo-v2.js",
     "szl-tokens.css", "szl-icon-32.svg", "favicon.svg", "apple-touch-icon.png",
     "szl-source.json", "szl-projection.json",
     "assets/szl-card/mesh-receipts.svg",
@@ -38,6 +39,8 @@ STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/szl-space-hologram.css": ("szl-space-hologram.css", "text/css; charset=utf-8"),
     "/szl-space-hologram.js": ("szl-space-hologram.js", "text/javascript; charset=utf-8"),
+    "/szl-holo-v2.css": ("szl-holo-v2.css", "text/css; charset=utf-8"),
+    "/szl-holo-v2.js": ("szl-holo-v2.js", "text/javascript; charset=utf-8"),
     "/unify.css": ("unify.css", "text/css; charset=utf-8"),
     "/unify.js": ("unify.js", "text/javascript; charset=utf-8"),
     "/szl-tokens.css": ("szl-tokens.css", "text/css; charset=utf-8"),

@@ -138,7 +138,8 @@ async function inspect(page, forced = false) {
     }
     const keyboard = await open({ viewport: { width: 320, height: 900 } });
     await keyboard.page.keyboard.press('Tab');
-    check('keyboard: skip link is first and visible', await keyboard.page.locator('.skip-link').evaluate(el => document.activeElement === el && el.getBoundingClientRect().top >= 0));
+    const skip = keyboard.page.locator('.skip-link, .szl-holo-skip').first();
+    check('keyboard: skip link is first and visible', await skip.evaluate(el => document.activeElement === el && el.getBoundingClientRect().top >= 0));
     await keyboard.page.keyboard.press('Enter');
     check('keyboard: skip link focuses main', await keyboard.page.locator('main').evaluate(el => document.activeElement === el));
     await keyboard.page.getByRole('region', { name: 'Source declarations and retained observations' }).focus();
@@ -166,7 +167,7 @@ async function inspect(page, forced = false) {
       traffic(label, current, 1);
       await current.context.close();
     }
-    for (const pathname of ['/szl-tokens.css', '/szl-source.json', '/szl-projection.json', '/szl-icon-32.svg', '/favicon.svg', '/apple-touch-icon.png', '/unify.css', '/unify.js']) {
+    for (const pathname of ['/szl-tokens.css', '/szl-source.json', '/szl-projection.json', '/szl-icon-32.svg', '/favicon.svg', '/apple-touch-icon.png', '/unify.css', '/unify.js', '/szl-holo-v2.css', '/szl-holo-v2.js']) {
       const response = await fetch(origin + pathname, { redirect: 'error', signal: AbortSignal.timeout(5000) });
       const served = Buffer.from(await response.arrayBuffer());
       check('served bytes ' + pathname, response.ok && hash(served) === hash(fs.readFileSync(path.join(root, 'space', pathname.slice(1)))));

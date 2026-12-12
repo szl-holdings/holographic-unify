@@ -49,10 +49,13 @@ class NativeFrontendTests(unittest.TestCase):
             ("stylesheet", "./szl-tokens.css"),
             ("stylesheet", "./unify.css"),
             ("script", "./unify.js"),
+            ("stylesheet", "./szl-holo-v2.css"),
             ("img", "./szl-icon-32.svg"),
+            ("script", "./szl-holo-v2.js"),
         ])
-        self.assertEqual(len(document.scripts), 1)
-        self.assertIn("defer", document.scripts[0])
+        self.assertEqual(len(document.scripts), 2)
+        for script in document.scripts:
+            self.assertIn("defer", script)
         self.assertEqual(document.styles, 0)
         for _, resource in document.resources:
             with self.subTest(resource=resource):
