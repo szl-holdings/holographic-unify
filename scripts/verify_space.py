@@ -22,6 +22,7 @@ SPACE = ROOT / "space"
 PAYLOAD_FILES = {
     "Dockerfile", "README.md", "index.html", "server.py",
     "szl-space-hologram.css", "szl-space-hologram.js", "unify.css", "unify.js",
+    "szl-holo-v2.css", "szl-holo-v2.js",
     "szl-tokens.css", "szl-icon-32.svg", "favicon.svg", "apple-touch-icon.png",
     "szl-source.json", "szl-projection.json",
     "assets/szl-card/mesh-receipts.svg",
@@ -37,6 +38,7 @@ PAYLOAD_FILES = {
 }
 STATIC_ASSETS = {
     "/szl-space-hologram.css": "text/css", "/szl-space-hologram.js": "text/javascript",
+    "/szl-holo-v2.css": "text/css", "/szl-holo-v2.js": "text/javascript",
     "/unify.css": "text/css", "/unify.js": "text/javascript",
     "/szl-tokens.css": "text/css", "/szl-icon-32.svg": "image/svg+xml",
     "/favicon.svg": "image/svg+xml", "/apple-touch-icon.png": "image/png",
