@@ -93,3 +93,34 @@ class CardAdoptionTests(unittest.TestCase):
         self.names.difference_update(EXACT)
         with self.assertRaisesRegex(self.error, "PARTIAL_PROVIDER_CARD"):
             self.guard()
+
+    def test_reviewed_governance_stamp_matches_immutable_provider_bytes(self):
+        # HF 7434786ee379988873b980cba795d30a838b3bdf: the only
+        # manifest mismatch was README, with a governance footer and CRLF.
+        # Adopt exact bytes in source; do not special-case the writer guard.
+        self.assertEqual(
+            hashlib.sha256(self.files["README.md"]).hexdigest(),
+            "d648724770e7fe4aaf0bccf779b7aa903022acd7c45bdb4a5ff00fa7f0f374b6",
+        )
+        self.assertEqual(len(self.files["README.md"]), 3578)
+
+    def test_governance_stamp_reconciliation_preserves_drift_rejection(self):
+        footer = b"\n---\nGovernance: SZLHOLDINGS estate asset, provenance-governed (measured truth doctrine).\n"
+        source = self.files["README.md"].replace(b"\r\n", b"\n")
+        prior = source.removesuffix(footer)
+        self.assertEqual(hashlib.sha256(prior).hexdigest(),
+                         "b5bd63ea6d93defebb32a319e333474a99209fac44ce62183e073f6df2d62f70")
+        stamped = (prior + footer).replace(b"\n", b"\r\n")
+        self.assertEqual(hashlib.sha256(stamped).hexdigest(),
+                         "d648724770e7fe4aaf0bccf779b7aa903022acd7c45bdb4a5ff00fa7f0f374b6")
+        deployment = json.loads(self.provider["deployment.json"])
+        row = next(row for row in deployment["files"] if row["path"] == "README.md")
+        row.update(bytes=len(prior), sha256=hashlib.sha256(prior).hexdigest())
+        self.provider["deployment.json"] = json.dumps(deployment).encode()
+        self.provider["README.md"] = stamped
+        publisher["guard_card_readback"](self.names,
+            "7434786ee379988873b980cba795d30a838b3bdf", self.files,
+            lambda name, rev: self.provider[name])
+        self.provider["README.md"] += b"another unreviewed edit"
+        with self.assertRaisesRegex(self.error, "UNBOUND_PROVIDER_CARD_EDIT"):
+            self.guard()
