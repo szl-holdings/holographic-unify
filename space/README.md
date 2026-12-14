@@ -72,3 +72,6 @@ records success. Do not `npm ci` on Hub.
 <!-- SZL-PRESERVED-TECHNICAL-BODY:END -->
 
 </details>
+
+---
+Governance: SZLHOLDINGS estate asset, provenance-governed (measured truth doctrine).
