@@ -5,7 +5,7 @@
 # image-index digest that both mirror.gcr.io and registry-1.docker.io returned
 # for that tag on 2026-09-29 (3.14.7-slim-trixie; includes linux/amd64).
 # Dependabot (docker, /) moves the tag and the digest together.
-FROM mirror.gcr.io/library/python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+FROM mirror.gcr.io/library/python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 WORKDIR /app
 ENV HOST=0.0.0.0 PORT=7860 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 # Copy the closed source payload, including every native and retained static asset.
