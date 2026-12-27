@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Loopback HTTP qualification of the actual runtime handler; no external calls."""
 import importlib.util
+import hashlib
+import os
 import json
 import tempfile
 import threading
@@ -139,6 +141,48 @@ class RuntimeHttpTests(unittest.TestCase):
         self.assertEqual(json.loads(body)['state'], 'STATIC_ASSET_UNAVAILABLE')
         asset.unlink()
         self.assertEqual(self.request('/unify.css')[0], 503)
+
+
+    def test_total_payload_over_publisher_budget_refuses_readiness(self):
+        manifest = json.loads(self.files['deployment.json'])
+        # Each item is within the publisher per-file bound, but together
+        # exceed its existing 8 MiB aggregate contract.
+        for name in ('unify.css', 'unify.js'):
+            body = b'x' * (4 * 1024 * 1024 + 1)
+            (self.root / name).write_bytes(body)
+            row = next(r for r in manifest['files'] if r['path'] == name)
+            row.update(bytes=len(body), sha256=hashlib.sha256(body).hexdigest())
+        (self.root / 'deployment.json').write_bytes(p.encoded(manifest))
+        for path in ('/readyz', '/api/build-info', '/deployment.json'):
+            with self.subTest(path=path):
+                status, body, _ = self.request(path)
+                self.assertEqual(status, 503)
+                self.assertEqual(json.loads(body)['state'], 'SOURCE_BINDING_UNAVAILABLE')
+        self.assertEqual(self.request('/healthz')[0], 200)
+
+    def test_manifest_exact_publisher_budget_boundary(self):
+        total = sum(len(self.files[name]) for name in p.PAYLOAD_FILES)
+        with patch.object(s, 'MAX_PAYLOAD_BYTES', total, create=True):
+            self.assertEqual(self.request('/readyz')[0], 200)
+        with patch.object(s, 'MAX_PAYLOAD_BYTES', total - 1, create=True):
+            self.assertEqual(self.request('/readyz')[0], 503)
+
+    @unittest.skipUnless(hasattr(os, 'mkfifo'), 'POSIX FIFO unavailable')
+    def test_fifo_deployment_is_refused_without_blocking_and_health_stays_live(self):
+        path = self.root / 'deployment.json'
+        path.unlink()
+        os.mkfifo(path)
+        status, body, _ = self.request('/readyz')
+        self.assertEqual(status, 503)
+        self.assertEqual(json.loads(body)['state'], 'SOURCE_BINDING_UNAVAILABLE')
+        self.assertEqual(self.request('/healthz')[0], 200)
+
+    def test_symlink_nested_parent_does_not_validate(self):
+        parent = self.root / 'holo'
+        other = self.root / 'other'
+        parent.rename(other)
+        parent.symlink_to(other, target_is_directory=True)
+        self.assertEqual(self.request('/readyz')[0], 503)
 
 
 if __name__=='__main__': unittest.main(verbosity=2)

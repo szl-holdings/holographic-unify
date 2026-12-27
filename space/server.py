@@ -18,6 +18,9 @@ if not 1 <= PORT <= 65535:
     raise ValueError("PORT must be between 1 and 65535")
 SOURCE = "szl-holdings/holographic-unify"
 TARGET = "SZLHOLDINGS/holographic-unify"
+MAX_DEPLOYMENT_BYTES = 65536
+# Match publish_space.py MAX_BYTES for both per-file and aggregate payload.
+MAX_PAYLOAD_BYTES = 8 * 1024 * 1024
 PAYLOAD_FILES = {
     "Dockerfile", "LICENSE", "README.md", "index.html", "server.py",
     "szl-space-hologram.css", "szl-space-hologram.js", "unify.css", "unify.js",
@@ -68,11 +71,37 @@ def strict_object(pairs):
     return result
 
 
+def bounded_regular(name: str, limit: int) -> bytes:
+    """Open only an approved relative file, without symlinks or special files."""
+    parts = Path(name).parts
+    if not parts or Path(name).is_absolute() or any(part in {".", ".."} for part in parts):
+        raise ValueError("invalid local file name")
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_NONBLOCK
+    directory = os.open(HERE, directory_flags)
+    try:
+        for part in parts[:-1]:
+            child = os.open(part, directory_flags, dir_fd=directory)
+            os.close(directory)
+            directory = child
+        descriptor = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                             dir_fd=directory)
+        try:
+            info = os.fstat(descriptor)
+            if not stat.S_ISREG(info.st_mode) or info.st_size > limit:
+                raise ValueError("invalid local file")
+            with os.fdopen(descriptor, "rb", closefd=False) as stream:
+                body = stream.read(limit + 1)
+            if len(body) > limit:
+                raise ValueError("local file limit")
+            return body
+        finally:
+            os.close(descriptor)
+    finally:
+        os.close(directory)
+
+
 def deployment_bytes() -> tuple[bytes, str]:
-    path = HERE / "deployment.json"
-    if path.is_symlink() or path.stat().st_size > 65536:
-        raise ValueError("invalid deployment document")
-    raw = path.read_bytes()
+    raw = bounded_regular("deployment.json", MAX_DEPLOYMENT_BYTES)
     data = json.loads(raw, object_pairs_hook=strict_object)
     if not isinstance(data, dict) or data.get("schema") != "szl.holographic-deployment/v1":
         raise ValueError("invalid deployment schema")
@@ -91,21 +120,26 @@ def deployment_bytes() -> tuple[bytes, str]:
     if not isinstance(rows, list) or len(rows) != len(PAYLOAD_FILES):
         raise ValueError("invalid payload manifest")
     seen = set()
+    total = 0
     for row in rows:
-        if not isinstance(row, dict) or row.get("path") not in PAYLOAD_FILES:
-            raise ValueError("invalid manifest path")
+        if (not isinstance(row, dict) or set(row) != {"path", "bytes", "sha256"}
+                or type(row["path"]) is not str or row["path"] not in PAYLOAD_FILES):
+            raise ValueError("invalid manifest row")
         name = row["path"]
         if name in seen:
             raise ValueError("duplicate manifest path")
         seen.add(name)
-        p = HERE / name
-        # Nested card assets are fixed names. Never follow symlinked parents.
-        parents = list(p.parents)[:len(Path(name).parts) - 1]
-        if (p.is_symlink() or any(part.is_symlink() for part in parents) or
-                not p.is_file() or p.stat().st_size > 8 * 1024 * 1024):
-            raise ValueError("invalid payload file")
-        body = p.read_bytes()
-        if type(row.get("bytes")) is not int or len(body) != row["bytes"] or hashlib.sha256(body).hexdigest() != row.get("sha256"):
+        size, digest = row["bytes"], row["sha256"]
+        if (type(size) is not int or not 0 <= size <= MAX_PAYLOAD_BYTES
+                or type(digest) is not str or re.fullmatch(r"[0-9a-f]{64}", digest) is None):
+            raise ValueError("invalid manifest file identity")
+        total += size
+        if total > MAX_PAYLOAD_BYTES:
+            raise ValueError("aggregate payload limit")
+    # The same publisher budget applies before reading any payload bytes.
+    for row in rows:
+        body = bounded_regular(row["path"], row["bytes"])
+        if len(body) != row["bytes"] or hashlib.sha256(body).hexdigest() != row["sha256"]:
             raise ValueError("payload mismatch")
     return raw, revision
 
@@ -152,16 +186,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path in STATIC_FILES:
             name, kind = STATIC_FILES[path]
             try:
-                descriptor = os.open(HERE / name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-                try:
-                    if not stat.S_ISREG(os.fstat(descriptor).st_mode):
-                        raise ValueError("nonregular static asset")
-                    with os.fdopen(descriptor, "rb", closefd=False) as stream:
-                        body = stream.read(8 * 1024 * 1024 + 1)
-                    if len(body) > 8 * 1024 * 1024:
-                        raise ValueError("static asset limit")
-                finally:
-                    os.close(descriptor)
+                body = bounded_regular(name, MAX_PAYLOAD_BYTES)
             except (OSError, ValueError):
                 code, kind, body = 503, "application/json", b'{"state":"STATIC_ASSET_UNAVAILABLE"}'
         else:
