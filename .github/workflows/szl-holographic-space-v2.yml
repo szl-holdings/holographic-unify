@@ -135,6 +135,8 @@ jobs:
               raise SystemExit('native entrypoint must be declared')
           PY
           git diff --check
+      - name: Run bounded source identity stream regression (synthetic, no network)
+        run: node tests/test_unify_identity.cjs
       - name: Install the pinned browser harness outside the application
         shell: bash
         run: |
