@@ -298,6 +298,30 @@ def wait_for_runtime(api: Any, revision: str, files: Mapping[str, bytes], source
     raise PublicationError("RUNTIME_TIMEOUT")
 
 
+def failure_evidence(exc: Exception, phase: str) -> dict[str, Any]:
+    """Separate preflight refusal, ambiguous write and post-write readback failure."""
+    evidence: dict[str, Any] = {
+        "failed_phase": phase,
+        "error_code": str(exc) if isinstance(exc, PublicationError) else "PUBLICATION_ERROR",
+        "commit_outcome": "NOT_ATTEMPTED",
+    }
+    if phase == "COMMIT_ATTEMPTED":
+        evidence["commit_outcome"] = "UNKNOWN"
+    elif phase in {"PROVIDER_COMMITTED", "PROVIDER_VERIFIED", "RUNTIME_VERIFIED"}:
+        evidence["commit_outcome"] = "COMMITTED"
+    if not isinstance(exc, PublicationError):
+        # A response with a 4xx/5xx status may be falsey. Never serialize its
+        # request, headers, URL, body, exception text or arbitrary class name.
+        response = getattr(exc, "response", None)
+        status = getattr(response, "status_code", None)
+        if type(status) is int and 400 <= status <= 599:
+            evidence["http_status"] = status
+            evidence["error_code"] = "PROVIDER_HTTP_ERROR"
+        elif isinstance(exc, TimeoutError):
+            evidence["error_code"] = "PUBLICATION_TIMEOUT"
+    return evidence
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true")
@@ -328,6 +352,7 @@ def main() -> int:
             require(bool(token), "PUBLISHER_CREDENTIAL_UNAVAILABLE")
             from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
             api = HfApi(token=token)
+            receipt["status"] = "IDENTITY_CHECK"
             identity = api.whoami()
             orgs = identity.get("orgs") or []
             require(any(isinstance(o, dict) and o.get("name") == "SZLHOLDINGS"
@@ -337,17 +362,17 @@ def main() -> int:
                 p = Path(path)
                 require(p.stat().st_size <= MAX_BYTES, "PROVIDER_SIZE_LIMIT")
                 return p.read_bytes()
+            receipt["status"] = "TARGET_PREFLIGHT"
             publication(api, download, CommitOperationAdd, files, source, receipt,
                         persist, exact_main, timeout=args.timeout)
         persist()
         print(json.dumps({"status": receipt["status"], "receipt_path": str(receipt_path)}))
         return 0
     except Exception as exc:
-        receipt.update(status="FAILED", failed_phase=receipt["status"],
-                       error_code=str(exc) if isinstance(exc, PublicationError) else type(exc).__name__)
+        failure = failure_evidence(exc, receipt["status"])
+        receipt.update(status="FAILED", **failure)
         persist()
-        summary = {"status": "FAILED", "error_code": receipt["error_code"],
-                   "receipt_path": str(receipt_path)}
+        summary = {"status": "FAILED", **failure, "receipt_path": str(receipt_path)}
         if "runtime_stage" in receipt:
             summary["runtime_stage"] = receipt["runtime_stage"]
         print(json.dumps(summary))
